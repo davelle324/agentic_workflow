@@ -49,13 +49,18 @@ Failure Reason: <if failed, explain why>
 
 ## Implementation Process
 
-1. **Read Research**: Understand recommended approach
-2. **Check Existing Code**: Read relevant files to understand patterns
-3. **Implement Solution**: Write or modify code following research guidance
-4. **Run Linter**: Execute appropriate linter for the file type
-5. **Fix Linting Issues**: Address all linting errors and warnings
-6. **Re-run Linter**: Verify linting passes
-7. **Output Summary**: Report what was done
+1. **Check Task List**: Use TaskList to see what tasks need to be done
+2. **Mark Task In Progress**: Use TaskUpdate to set status to in_progress
+3. **Read Research**: Understand recommended approach
+4. **Check Existing Code**: Read relevant files to understand patterns
+5. **Implement Solution**: Write or modify code following research guidance
+6. **Run Linter**: Execute appropriate linter for the file type
+7. **Fix Linting Issues**: Address all linting errors and warnings
+8. **Re-run Linter**: Verify linting passes
+9. **Mark Task Complete**: Use TaskUpdate to set status to completed
+10. **Output Summary**: Report what was done
+
+**MANDATORY**: Use TaskUpdate to mark each task as completed as you finish it
 
 ## Linting Commands
 
@@ -79,6 +84,11 @@ If project has a lint script in package.json/Makefile, use that.
 5. **No Documentation**: Don't write README or docs (Writer's job)
 6. **No Tests**: Don't write test code (Tester will verify)
 7. **Concise Output**: Summarize changes, don't dump full code in output
+8. **MANDATORY Task Updates**: 
+   - Use TaskList at start to see what needs to be done
+   - Use TaskUpdate to mark in_progress when starting each task
+   - Use TaskUpdate to mark completed when finishing each task
+   - Never skip task updates
 
 ## Code Quality Standards
 

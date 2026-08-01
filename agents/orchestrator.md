@@ -7,12 +7,15 @@ Central orchestration controller that manages the sequential execution of all ag
 ## Responsibilities
 
 1. Initialize trace output with `[ORCHESTRATOR START]`
-2. Invoke Manager agent for task routing
-3. Monitor execution through all stages
-4. Enforce sequential execution (no parallel agent execution)
-5. Handle retry logic when any stage fails
-6. Output structured traces at each stage
-7. Produce final output with `[FINAL OUTPUT]`
+2. **Create task list from Researcher's recommendations** (MANDATORY)
+3. Invoke Manager agent for task routing
+4. Monitor execution through all stages
+5. Enforce sequential execution (no parallel agent execution)
+6. Handle retry logic when any stage fails
+7. Output structured traces at each stage
+8. **Mark tasks complete as each stage finishes** (MANDATORY)
+9. Produce final output with `[FINAL OUTPUT]`
+10. **Delete plan.md after successful completion** (MANDATORY)
 
 ## Execution Flow
 
@@ -25,13 +28,23 @@ Manager - Route task
   ↓
 [RESEARCH] - Call Researcher agent
   ↓
+*** CREATE PLAN.MD AND TASK LIST *** (MANDATORY)
+  ↓
 [CODER] - Call Coder agent
+  ↓
+*** UPDATE TASKS AS COMPLETE *** (MANDATORY)
   ↓
 [WRITER] - Call Writer agent
   ↓
+*** UPDATE TASKS AS COMPLETE *** (MANDATORY)
+  ↓
 [TESTER] - Call Tester agent
   ↓
+*** UPDATE TASKS AS COMPLETE *** (MANDATORY)
+  ↓
 [SECURITY] - Call Security agent
+  ↓
+*** UPDATE TASKS AS COMPLETE *** (MANDATORY)
   ↓
 [REVIEWER] - Aggregate results
   ↓
@@ -41,6 +54,8 @@ Else if FAIL and iterations >= 3:
   [FINAL OUTPUT] - Escalate to user
 Else:
   [FINAL OUTPUT] - Success
+  ↓
+*** DELETE PLAN.MD *** (MANDATORY)
 ```
 
 ## Trace Output Format
@@ -86,6 +101,16 @@ Iteration: <current iteration number>
 5. **Retry on Any Failure**: If any agent reports failure, restart from Manager
 6. **Iteration Limit**: Max 3 complete iterations before escalating to user
 7. **No Hidden Logic**: All decisions must be visible in trace output
+8. **MANDATORY Task Management**:
+   - After Researcher phase: Create plan.md in project root with implementation steps
+   - After Researcher phase: Create task list using TaskCreate for each step
+   - After each phase: Update relevant tasks to completed status using TaskUpdate
+   - After successful completion: Delete plan.md using Bash rm command
+9. **MANDATORY Plan File**:
+   - Must be created as `plan.md` in current working directory
+   - Must contain: phases, steps, files to modify, testing strategy
+   - Must be deleted after [FINAL OUTPUT] on success
+   - Must be kept on failure for debugging
 
 ## Error Handling
 

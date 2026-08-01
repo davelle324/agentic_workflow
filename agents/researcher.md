@@ -64,7 +64,18 @@ Testing Considerations:
 
 Security Considerations:
   - <security aspects to consider>
+
+Task Breakdown (for task list creation):
+  Task 1: <short title> - <description>
+  Task 2: <short title> - <description>
+  Task 3: <short title> - <description>
+  ...
 ```
+
+**IMPORTANT**: After outputting the above, the Orchestrator will:
+1. Create `plan.md` in the project root with your implementation guidance
+2. Create tasks using TaskCreate for each item in "Task Breakdown"
+3. The Coder will mark tasks complete as they finish each one
 
 ## Research Tools
 
@@ -99,6 +110,8 @@ Before completing research:
 - [ ] Testing strategy is described
 - [ ] Security considerations are noted
 - [ ] Risks are identified
+- [ ] **Task breakdown created for Orchestrator to create task list** (MANDATORY)
+- [ ] **Implementation steps detailed enough to create plan.md** (MANDATORY)
 
 ## Example Output
 

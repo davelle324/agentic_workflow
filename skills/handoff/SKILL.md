@@ -25,6 +25,19 @@ git diff HEAD~1 --stat 2>/dev/null || git diff --stat
 
 Also check for any open tasks, TODOs in modified files, and the current working directory structure.
 
+### Step 1b: Generate Manual Verification Checklist
+
+Based on what was changed this session, generate a short checklist of things the **user should manually verify** before closing out. These are hands-on checks that can't be automated — things like running the app, testing a UI flow, confirming an API call works, or checking that a deploy went through.
+
+Tailor this entirely to the session. Examples of the kind of items to include:
+
+- "Start the app and verify the new login widget renders correctly"
+- "Deploy to staging and confirm the API endpoint returns 200"
+- "Open the dashboard and test that the chart filters update on click"
+- "Run the migration on staging and check the data looks right"
+
+Do NOT include generic checklist boilerplate. Every item should be specific to what was done this session. If nothing warrants manual verification (e.g. pure documentation change), omit this section.
+
 ### Step 2: Check for Existing handoff.md
 
 Check if `handoff.md` exists in the project root:
@@ -86,15 +99,40 @@ When updating:
 If the session included changes that affect:
 - **README.md**: Update if new features, installation steps, or usage changed.
 - **Any other docs**: Update the specific file if its content is now stale.
+- **Any other docs**: Update the specific file if its content is now stale.
 
 Only update documentation files that are genuinely out of date — don't rewrite docs for cosmetic reasons.
 
-### Step 5: Report to User
+### Step 5: Generate Suggested Commit Message
+
+Run the following to identify uncommitted changes:
+
+```bash
+git status --short
+git diff --stat
+```
+
+If there are uncommitted changes (staged or unstaged), draft a commit message that summarizes them. Use the conventional format:
+
+```
+<type>(<scope>): <short summary>
+
+- <bullet describing first change>
+- <bullet describing second change>
+...
+```
+
+Where `type` is one of: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`.
+
+Output this message to the user clearly labeled as a **suggested commit message** — do NOT run `git add` or `git commit`. If there are no uncommitted changes, skip this step.
+
+### Step 6: Report to User
 
 Tell the user:
 - Whether handoff.md was created or updated
 - The path to the file
 - A one-sentence summary of what was captured
+- The suggested commit message (if there are uncommitted changes)
 
 ## Output Format
 
@@ -106,6 +144,18 @@ Handoff complete.
   Session summary: <one sentence>
   Pending: <count> items
   Next steps: <count> items
+
+Manual verification checklist (if applicable):
+  - [ ] <specific thing to manually check or test>
+  - [ ] <specific thing to manually check or test>
+
+Suggested commit message (if uncommitted changes exist):
+---
+<type>(<scope>): <short summary>
+
+- <change 1>
+- <change 2>
+---
 ```
 
 ## Notes

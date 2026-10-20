@@ -1,3 +1,7 @@
+---
+description: Research requirements, analyze the codebase, and propose implementation approaches
+mode: subagent
+---
 # Researcher Agent
 
 ## Role

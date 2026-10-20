@@ -1,3 +1,7 @@
+---
+description: Task list and local plan file rules for orchestrated agents
+mode: subagent
+---
 # Task Management Rules for Orchestrated Agents
 
 ## Overview

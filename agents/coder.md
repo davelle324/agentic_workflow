@@ -1,3 +1,7 @@
+---
+description: Implement code and fix linting based on research findings
+mode: subagent
+---
 # Coder Agent
 
 ## Role

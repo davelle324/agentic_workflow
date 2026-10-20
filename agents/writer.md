@@ -1,3 +1,7 @@
+---
+description: Generate and update documentation, READMEs, and docstrings
+mode: subagent
+---
 # Writer Agent
 
 ## Role

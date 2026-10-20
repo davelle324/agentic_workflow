@@ -275,7 +275,7 @@ skills/
 
 ```
 .
-├── AGENTS.md                    # Project configuration and rules for Codex
+├── AGENTS.md                    # Project configuration and rules for OpenCode
 ├── CLAUDE.md                    # Project configuration and rules for Claude Code
 ├── README.md                    # This file
 ├── agents/
@@ -352,15 +352,15 @@ The system behavior is defined in `CLAUDE.md` and `AGENTS.md`. Key configuration
 
 ## Docker Wrapper
 
-The repository also includes a Docker wrapper for running the Codex or Claude Code CLIs in the current workspace.
+The repository also includes a Docker wrapper for running the OpenCode or Claude Code CLIs in the current workspace.
 
 - `docker/run.sh` builds and runs the appropriate image.
-- `docker/Dockerfile.codex` installs `@openai/codex`.
+- `docker/Dockerfile.opencode` installs `opencode-ai`.
 - `docker/Dockerfile.claude` installs `@anthropic-ai/claude-code`.
 
 Examples:
 
 ```bash
-AGENT=codex ./docker/run.sh
+AGENT=opencode ./docker/run.sh
 AGENT=claude ./docker/run.sh
 ```

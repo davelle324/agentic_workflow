@@ -1,6 +1,17 @@
-FROM node:20-bullseye-slim
+FROM node:20-bookworm-slim
 
 ENV DEBIAN_FRONTEND=noninteractive
+
+# Proxy passed in via --build-arg so apt/npm work on proxied networks.
+ARG http_proxy
+ARG https_proxy
+ARG no_proxy
+ENV http_proxy=${http_proxy} \
+    https_proxy=${https_proxy} \
+    no_proxy=${no_proxy} \
+    HTTP_PROXY=${http_proxy} \
+    HTTPS_PROXY=${https_proxy} \
+    NO_PROXY=${no_proxy}
 
 RUN apt-get update \
   && apt-get install -y --no-install-recommends \

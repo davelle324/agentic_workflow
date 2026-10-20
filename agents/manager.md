@@ -1,3 +1,7 @@
+---
+description: Task routing and retry decisions for the multi-agent pipeline
+mode: subagent
+---
 # Manager Agent
 
 ## Role

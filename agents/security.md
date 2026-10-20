@@ -1,3 +1,7 @@
+---
+description: Scan code for vulnerabilities and validate secure practices
+mode: subagent
+---
 # Security Agent
 
 ## Role

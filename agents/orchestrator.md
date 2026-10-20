@@ -1,3 +1,7 @@
+---
+description: Sequential multi-agent orchestration entry point with mandatory trace output
+mode: subagent
+---
 # Orchestrator Agent
 
 ## Role

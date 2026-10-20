@@ -1,3 +1,7 @@
+---
+description: Run tests and validate functionality, reporting failures
+mode: subagent
+---
 # Tester Agent
 
 ## Role
